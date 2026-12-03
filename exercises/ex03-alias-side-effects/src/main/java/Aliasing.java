@@ -4,7 +4,7 @@ import java.util.Arrays;
  * Exercise (Chapter 1: Introduction to Java) — aliasing, references vs.
  * primitives, and side effects.
  *
- * Arrays are REFERENCE types: when you pass an array to a method, the method
+ * Arrays are REFERENCE types: when     you pass an array to a method, the method
  * receives an alias to the SAME array, so any change it makes is visible to the
  * caller. (Primitives like int are copied instead, so a method cannot change a
  * caller's int by reassigning its parameter — which is why the methods that
@@ -39,7 +39,9 @@ public class Aliasing {
      * @param amount the value to add to each element
      */
     public static void addInPlace(int[] arr, int amount) {
-        // TODO: complete
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] += amount;
+        }
     }
 
     /**
@@ -51,7 +53,10 @@ public class Aliasing {
      * @return a new array of the same length, each element increased by amount
      */
     public static int[] addCopy(int[] arr, int amount) {
-        // TODO: complete
-        return new int[1];
+        int[] res = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
+            res[i] = arr[i] + amount;
+        }
+        return res;
     }
 }
